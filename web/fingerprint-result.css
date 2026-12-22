@@ -1,0 +1,695 @@
+.fingerprint-result {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  align-self: stretch;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--fg);
+  box-shadow: var(--shadow);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.fingerprint-result *,
+.fingerprint-result *::before,
+.fingerprint-result *::after {
+  box-sizing: border-box;
+}
+
+.fingerprint-result h3,
+.fingerprint-result h4,
+.fingerprint-result p,
+.fingerprint-result ol,
+.fingerprint-result pre {
+  margin: 0;
+}
+
+.fingerprint-result button,
+.fingerprint-result summary {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fingerprint-result :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.fingerprint-result-head {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.fingerprint-result-identity,
+.fingerprint-head-status {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 7px;
+}
+
+.fingerprint-result-identity > img {
+  flex: none;
+  border-radius: 6px;
+}
+
+.fingerprint-result-identity h3 {
+  font-size: 12px;
+  line-height: 1.2;
+  font-weight: 620;
+}
+
+.fingerprint-head-status {
+  flex: none;
+}
+
+.fingerprint-demo,
+.fingerprint-status {
+  display: inline-flex;
+  min-height: 19px;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  line-height: 1.25;
+  font-weight: 620;
+  white-space: nowrap;
+}
+
+.fingerprint-demo {
+  background: color-mix(in srgb, var(--amber) 12%, transparent);
+  color: var(--amber);
+}
+
+.fingerprint-status::before {
+  width: 5px;
+  height: 5px;
+  flex: none;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+
+.fingerprint-status.is-complete {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.fingerprint-status.is-partial {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+
+.fingerprint-status.is-failed {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.fingerprint-status.is-idle {
+  background: var(--pill);
+  color: var(--ctl-fg);
+}
+
+.fingerprint-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr);
+  min-width: 0;
+}
+
+.fingerprint-conclusion {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 7px;
+  padding: 9px 12px 8px;
+  background: var(--card-2);
+}
+
+.fingerprint-eyebrow {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.fingerprint-conclusion-main {
+  display: flex;
+  min-width: 0;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 9px;
+}
+
+.fingerprint-candidate-name {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 5px;
+  overflow: hidden;
+  font-size: 17px;
+  line-height: 1.18;
+  font-weight: 640;
+  letter-spacing: -0.02em;
+}
+
+.fingerprint-candidate-name > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fingerprint-vendor-icon,
+.fingerprint-vendor-fallback {
+  display: inline-flex;
+  width: 15px;
+  height: 15px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.fingerprint-vendor-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.fingerprint-vendor-mask {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: currentColor;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+
+.fingerprint-vendor-fallback {
+  border-radius: 50%;
+  background: var(--pill);
+  color: var(--fg-2);
+  font-size: 9px;
+  font-weight: 650;
+}
+
+.fingerprint-result-value {
+  min-width: 0;
+  flex: none;
+  text-align: right;
+}
+
+.fingerprint-result-value > strong {
+  display: block;
+  color: var(--accent);
+  font-family: var(--code);
+  font-size: 25px;
+  line-height: 1;
+  font-weight: 660;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+.fingerprint-result-value > span:not(.fingerprint-empty-value) {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.fingerprint-result-value .fingerprint-empty-value {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.fingerprint-empty-value.is-failed {
+  color: var(--red);
+}
+
+.fingerprint-model-id {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fingerprint-sample-health {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 7px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.fingerprint-sample-health > span:first-child {
+  margin-right: auto;
+}
+
+.fingerprint-meter {
+  display: inline-flex;
+  flex: none;
+  gap: 3px;
+}
+
+.fingerprint-meter i {
+  width: 13px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.fingerprint-meter i.is-valid {
+  background: var(--accent);
+}
+
+.fingerprint-meter i.is-failed {
+  background: var(--red);
+}
+
+.fingerprint-sample-health > strong {
+  color: var(--fg-2);
+  font-family: var(--code);
+  font-size: 10px;
+  font-weight: 620;
+  white-space: nowrap;
+}
+
+.fingerprint-chart {
+  min-width: 0;
+  padding: 8px 11px 7px 12px;
+}
+
+.fingerprint-chart-head,
+.fingerprint-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.fingerprint-chart-head {
+  margin-bottom: 4px;
+}
+
+.fingerprint-chart-head h4,
+.fingerprint-section-head h4 {
+  font-size: 11px;
+  line-height: 1.3;
+  font-weight: 640;
+}
+
+.fingerprint-chart-head > span,
+.fingerprint-section-head > span {
+  color: var(--muted);
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+.fingerprint-chart-list,
+.fingerprint-ranking > ol {
+  display: grid;
+  gap: 2px;
+  padding: 0;
+  list-style: none;
+}
+
+.fingerprint-chart-list > li {
+  display: grid;
+  grid-template-columns: minmax(72px, 88px) minmax(0, 1fr) 44px;
+  min-width: 0;
+  min-height: 22px;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 5px;
+  border-radius: 5px;
+}
+
+.fingerprint-chart-list > li.is-top,
+.fingerprint-ranking > ol > li.is-top {
+  background: var(--accent-soft);
+}
+
+.fingerprint-chart-name,
+.fingerprint-rank-name {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+  overflow: hidden;
+  color: var(--fg-2);
+  font-size: 10px;
+  font-weight: 580;
+  white-space: nowrap;
+}
+
+.fingerprint-chart-name > span:last-child,
+.fingerprint-rank-name > span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fingerprint-chart-track,
+.fingerprint-rank-track {
+  display: block;
+  min-width: 0;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--line-2);
+}
+
+.fingerprint-chart-track > i,
+.fingerprint-rank-track > i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--muted);
+  transform-origin: left center;
+  animation: fingerprint-bar-in 0.38s ease both;
+}
+
+.fingerprint-chart-list > li.is-top .fingerprint-chart-track > i,
+.fingerprint-ranking > ol > li.is-top .fingerprint-rank-track > i {
+  background: var(--accent);
+}
+
+.fingerprint-chart-value,
+.fingerprint-rank-value {
+  color: var(--fg-2);
+  font-family: var(--code);
+  font-size: 9px;
+  line-height: 1;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.fingerprint-chart-list > li.is-top .fingerprint-chart-value,
+.fingerprint-ranking > ol > li.is-top .fingerprint-rank-value {
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.fingerprint-chart-note {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.35;
+}
+
+.fingerprint-no-ranking {
+  display: flex;
+  min-width: 0;
+  min-height: 66px;
+  align-items: center;
+  padding: 8px 11px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.fingerprint-no-ranking.is-failed {
+  color: var(--red);
+}
+
+.fingerprint-details {
+  min-width: 0;
+  border-top: 1px solid var(--line);
+}
+
+.fingerprint-details > summary {
+  display: flex;
+  min-height: 29px;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  background: var(--card);
+  cursor: pointer;
+  list-style: none;
+  transition: background-color 0.16s ease;
+}
+
+.fingerprint-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.fingerprint-details > summary:hover {
+  background: var(--card-2);
+}
+
+.fingerprint-details > summary > span:first-child {
+  flex: none;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 620;
+}
+
+.fingerprint-details > summary > span:nth-child(2) {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fingerprint-details > summary > svg {
+  flex: none;
+  margin-left: auto;
+  color: var(--muted);
+  transition: transform 0.16s ease;
+}
+
+.fingerprint-details[open] > summary {
+  border-bottom: 1px solid var(--line);
+  background: var(--card-2);
+}
+
+.fingerprint-details[open] > summary > svg,
+.fingerprint-expand > svg.is-open {
+  transform: rotate(180deg);
+}
+
+.fingerprint-details-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  min-width: 0;
+}
+
+.fingerprint-ranking,
+.fingerprint-samples {
+  min-width: 0;
+  padding: 10px 12px;
+}
+
+.fingerprint-ranking {
+  border-right: 1px solid var(--line);
+}
+
+.fingerprint-section-head {
+  margin-bottom: 5px;
+}
+
+.fingerprint-ranking > ol > li {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) minmax(40px, 72px) 46px;
+  min-width: 0;
+  min-height: 27px;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 4px;
+  border-radius: 5px;
+}
+
+.fingerprint-rank-index {
+  color: var(--muted);
+  font-family: var(--code);
+  font-size: 9px;
+  text-align: center;
+}
+
+.fingerprint-ranking > ol > li.is-top .fingerprint-rank-index {
+  color: var(--accent);
+}
+
+.fingerprint-expand {
+  display: inline-flex;
+  min-height: 23px;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 2px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 10px;
+  font-weight: 620;
+  cursor: pointer;
+}
+
+.fingerprint-expand > svg {
+  transition: transform 0.16s ease;
+}
+
+.fingerprint-sample-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.fingerprint-sample {
+  min-width: 0;
+  padding: 6px;
+  border: 1px solid var(--line-2);
+  border-radius: 7px;
+  background: var(--card-2);
+}
+
+.fingerprint-sample-head,
+.fingerprint-sample-count {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.fingerprint-sample-head {
+  margin-bottom: 5px;
+}
+
+.fingerprint-sample-head > strong {
+  font-size: 9px;
+  font-weight: 620;
+}
+
+.fingerprint-sample-state {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--green);
+  font-size: 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fingerprint-sample-state.is-failed,
+.fingerprint-sample-state.is-cancelled,
+.fingerprint-sample-state.is-truncated {
+  color: var(--red);
+}
+
+.fingerprint-sample-state.is-queued,
+.fingerprint-sample-state.is-waiting,
+.fingerprint-sample-state.is-streaming {
+  color: var(--muted);
+}
+
+.fingerprint-pixels {
+  display: grid;
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.fingerprint-pixel {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 1px;
+  background: var(--line);
+}
+
+.fingerprint-pixels.is-empty .fingerprint-pixel {
+  background: color-mix(in srgb, var(--red) 14%, var(--card));
+}
+
+.fingerprint-sample-count {
+  margin-top: 5px;
+  color: var(--muted);
+  font-family: var(--code);
+  font-size: 8px;
+}
+
+.fingerprint-message {
+  grid-column: 1 / -1;
+  margin: 0 12px 10px;
+  padding: 7px 9px;
+  border-radius: 6px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-size: 10px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.fingerprint-message.is-error {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+@keyframes fingerprint-bar-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (max-width: 600px) {
+  .fingerprint-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fingerprint-chart,
+  .fingerprint-no-ranking {
+    border-top: 1px solid var(--line);
+  }
+
+  .fingerprint-chart {
+    padding: 8px 12px;
+  }
+
+  .fingerprint-chart-list > li {
+    grid-template-columns: minmax(70px, 100px) minmax(0, 1fr) 46px;
+  }
+
+  .fingerprint-details-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .fingerprint-ranking {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fingerprint-result *,
+  .fingerprint-result *::before,
+  .fingerprint-result *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

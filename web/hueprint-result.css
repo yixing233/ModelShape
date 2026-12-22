@@ -1,0 +1,853 @@
+.hueprint-result *,
+.hueprint-result *::before,
+.hueprint-result *::after {
+  box-sizing: border-box;
+}
+
+.hueprint-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(220px, 0.75fr);
+  min-width: 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.hueprint-conclusion {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  background: var(--card-2);
+}
+
+.hueprint-headline {
+  color: var(--fg);
+  font-size: 17px;
+  font-weight: 640;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+.hueprint-summary-text {
+  color: var(--fg-2);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.hueprint-callout {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.hueprint-callout > svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.hueprint-callout.is-warning {
+  background: color-mix(in srgb, var(--amber) 12%, transparent);
+  color: var(--amber);
+}
+
+.hueprint-callout.is-error {
+  background: color-mix(in srgb, var(--red) 11%, transparent);
+  color: var(--red);
+}
+
+.hueprint-callout.is-info {
+  border: 1px solid var(--line-2);
+  background: var(--card);
+  color: var(--muted);
+}
+
+.hueprint-score-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  min-width: 0;
+  column-gap: 14px;
+  row-gap: 12px;
+  padding: 14px 16px;
+  border-left: 1px solid var(--line);
+  background: var(--card);
+}
+
+.hueprint-score {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hueprint-score-label {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.hueprint-score-value {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--accent);
+  font-family: var(--code);
+  font-variant-numeric: tabular-nums;
+}
+
+.hueprint-score-value strong {
+  font-size: 34px;
+  font-weight: 650;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.hueprint-score-value span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.hueprint-score-value.is-unavailable strong {
+  color: var(--muted);
+}
+
+.hueprint-score-note {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.hueprint-validity {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.hueprint-validity-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.hueprint-validity-head strong {
+  color: var(--fg-2);
+  font-family: var(--code);
+  font-size: 11px;
+  font-weight: 620;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.hueprint-validity-track {
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--line-2);
+}
+
+.hueprint-validity-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--green);
+  transition: width 0.2s ease;
+}
+
+.hueprint-facts {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  column-gap: 12px;
+  row-gap: 6px;
+  margin: 0;
+}
+
+.hueprint-facts > div {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 8px;
+  padding: 5px 0 0;
+  border-top: 1px solid var(--line-2);
+}
+
+.hueprint-facts dt {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.hueprint-facts dd {
+  min-width: 0;
+  color: var(--fg-2);
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.hueprint-facts code {
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.hueprint-ranking-panel {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px 10px;
+}
+
+.hueprint-ranking-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hueprint-ranking-head h4 {
+  font-size: 13px;
+  font-weight: 640;
+  line-height: 1.4;
+}
+
+.hueprint-ranking-head > span {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+  text-align: right;
+}
+
+.hueprint-rank-list {
+  display: grid;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hueprint-rank-list > li {
+  display: grid;
+  grid-template-columns:
+    22px minmax(96px, 0.9fr) minmax(130px, 1.5fr) minmax(56px, 0.75fr)
+    46px;
+  min-width: 0;
+  min-height: 30px;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 6px;
+  border-radius: 6px;
+}
+
+.hueprint-rank-list > li.is-top {
+  background: var(--accent-soft);
+}
+
+.hueprint-rank-no {
+  color: var(--muted);
+  font-family: var(--code);
+  font-size: 10px;
+  text-align: center;
+}
+
+.hueprint-rank-list > li.is-top .hueprint-rank-no {
+  color: var(--accent);
+}
+
+.hueprint-candidate {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+  overflow: hidden;
+  color: var(--fg-2);
+  font-size: 12px;
+  font-weight: 560;
+  white-space: nowrap;
+}
+
+.hueprint-candidate-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hueprint-spectrum-band {
+  display: block;
+  width: 100%;
+  height: 13px;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--fg) 16%, transparent);
+  border-radius: 4px;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--line-2) 0 6px,
+    var(--card-2) 6px 12px
+  );
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bg) 20%, transparent);
+}
+
+.hueprint-spectrum-band.is-empty {
+  opacity: 0.72;
+}
+
+.hueprint-rank-track {
+  display: block;
+  min-width: 0;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--line-2);
+}
+
+.hueprint-rank-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--muted);
+  transform-origin: left center;
+  animation: hueprint-bar-in 0.38s ease both;
+}
+
+.hueprint-rank-list > li.is-top .hueprint-rank-track i {
+  background: var(--accent);
+}
+
+.hueprint-rank-value {
+  color: var(--fg-2);
+  font-family: var(--code);
+  font-size: 11px;
+  line-height: 1;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.hueprint-rank-list > li.is-top .hueprint-rank-value {
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.hueprint-expand {
+  min-height: 23px;
+  align-self: flex-start;
+}
+
+.hueprint-chart-note {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.hueprint-empty-ranking {
+  padding: 8px 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.hueprint-details-content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px 16px;
+}
+
+.hueprint-detail-block {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hueprint-detail-block h4 {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.hueprint-breakdown {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 16px;
+  margin: 0;
+}
+
+.hueprint-breakdown > div {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--line-2);
+}
+
+.hueprint-breakdown dt {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.hueprint-breakdown dd {
+  min-width: 0;
+  color: var(--fg-2);
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.hueprint-breakdown code {
+  font-size: 11px;
+}
+
+.hueprint-anomalies {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 0;
+  padding-left: 18px;
+  color: var(--fg-2);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.hueprint-anomalies strong {
+  margin-right: 4px;
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.hueprint-empty-report {
+  padding: 16px;
+  color: var(--fg-2);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.hueprint-idle-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+}
+
+.hueprint-idle-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.hueprint-idle-title-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.hueprint-idle-preset {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.hueprint-question.is-placeholder {
+  cursor: default;
+  pointer-events: none;
+  background: var(--card-2);
+  color: var(--muted);
+}
+
+.hueprint-question.is-placeholder:hover {
+  background: var(--card-2);
+}
+
+.hueprint-question-index {
+  margin-left: auto;
+  color: var(--muted);
+  font: 11px/1 var(--code);
+  font-variant-numeric: tabular-nums;
+}
+
+.hueprint-idle-meta {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.hueprint-workbench {
+  gap: 8px;
+}
+
+.hueprint-question-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.hueprint-question-hint {
+  min-width: 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.hueprint-question-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(56px, max-content));
+  gap: 6px;
+  min-width: 0;
+}
+
+.hueprint-question {
+  display: flex;
+  width: fit-content;
+  min-width: 56px;
+  min-height: 34px;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 8px;
+  border: 1px solid var(--line-2);
+  border-radius: 7px;
+  background: var(--card);
+  color: var(--fg-2);
+  text-align: left;
+  cursor: pointer;
+}
+
+.hueprint-question:hover {
+  background: var(--card-2);
+}
+
+.hueprint-question.is-open {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--fg);
+}
+
+.hueprint-question-swatch {
+  display: block;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  border: 1px solid color-mix(in srgb, var(--fg) 20%, transparent);
+  border-radius: 4px;
+  background: var(--line-2);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bg) 28%, transparent);
+}
+
+.hueprint-question-swatch.is-empty {
+  border-style: dashed;
+  border-color: var(--line);
+  background: transparent;
+  box-shadow: none;
+}
+
+.hueprint-question-status {
+  flex: none;
+  margin-left: auto;
+}
+
+.hueprint-question-status.is-valid {
+  color: var(--green);
+}
+
+.hueprint-question-status.is-error {
+  color: var(--red);
+}
+
+.hueprint-question-status.is-not-generated {
+  color: var(--muted);
+  transform-origin: center;
+  animation: hueprint-question-spin 2.4s linear infinite;
+}
+
+.hueprint-question-detail {
+  gap: 12px;
+}
+
+.hueprint-color-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 9px;
+  background: var(--bg);
+}
+
+.hueprint-color-chip {
+  display: block;
+  width: 46px;
+  height: 46px;
+  flex: none;
+  border: 1px solid color-mix(in srgb, var(--fg) 20%, transparent);
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--bg) 30%, transparent);
+}
+
+.hueprint-color-meta {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.hueprint-hex {
+  color: var(--fg);
+  font-family: var(--code);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  overflow-wrap: anywhere;
+}
+
+.hueprint-color-missing {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 7px;
+  color: var(--amber);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.hueprint-color-missing > svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.hueprint-color-missing.is-failed {
+  color: var(--red);
+}
+
+.hueprint-color-missing.is-cancelled,
+.hueprint-color-missing.is-queued,
+.hueprint-color-missing.is-waiting,
+.hueprint-color-missing.is-streaming {
+  color: var(--muted);
+}
+
+.hueprint-question-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 12px;
+  margin: 0;
+}
+
+.hueprint-question-meta > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.hueprint-question-meta dt {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.hueprint-question-meta dd {
+  min-width: 0;
+  color: var(--fg-2);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.hueprint-question-meta code {
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+.hueprint-prompt-details {
+  min-width: 0;
+  margin-top: 2px;
+}
+
+.hueprint-prompt-details summary {
+  padding: 2px 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+.hueprint-prompt-details pre {
+  max-height: 140px;
+}
+
+.hueprint-report-json {
+  min-width: 0;
+  border-top: 1px solid var(--line);
+}
+
+.hueprint-report-json > summary {
+  display: flex;
+  min-height: 29px;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  color: var(--fg-2);
+  font-size: 12px;
+  line-height: 1.4;
+  list-style: none;
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+
+.hueprint-report-json > summary::-webkit-details-marker {
+  display: none;
+}
+
+.hueprint-report-json > summary::marker {
+  content: "";
+}
+
+.hueprint-report-json > summary:hover {
+  background: var(--card-2);
+}
+
+.hueprint-report-json > summary::after {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  margin-left: auto;
+  border-top: 1.5px solid var(--muted);
+  border-right: 1.5px solid var(--muted);
+  content: "";
+  transform: rotate(45deg);
+  transition: transform 0.16s ease;
+}
+
+.hueprint-report-json[open] > summary::after {
+  transform: rotate(135deg);
+}
+
+.hueprint-route-facts {
+  margin-top: 0;
+}
+
+@keyframes hueprint-bar-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes hueprint-question-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 680px) {
+  .hueprint-question-head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .hueprint-question-hint {
+    text-align: left;
+  }
+}
+
+@media (max-width: 600px) {
+  .hueprint-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hueprint-conclusion {
+    padding: 12px;
+  }
+
+  .hueprint-score-panel {
+    padding: 12px;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .hueprint-ranking-panel {
+    padding: 10px 12px 9px;
+  }
+
+  .hueprint-rank-list > li {
+    grid-template-columns:
+      20px minmax(70px, 0.9fr) minmax(85px, 1.1fr) minmax(50px, 0.7fr)
+      40px;
+    gap: 6px;
+    padding-inline: 4px;
+  }
+
+  .hueprint-details-content {
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 440px) {
+  .hueprint-rank-list > li {
+    grid-template-columns:
+      18px minmax(62px, 0.9fr) minmax(68px, 1fr) minmax(42px, 0.7fr)
+      38px;
+    gap: 5px;
+  }
+
+  .hueprint-breakdown {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hueprint-result *,
+  .hueprint-result *::before,
+  .hueprint-result *::after,
+  .hueprint-question-status.is-not-generated {
+    animation: none !important;
+    transition: none !important;
+  }
+}

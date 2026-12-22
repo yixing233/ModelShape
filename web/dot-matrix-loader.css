@@ -1,0 +1,92 @@
+.dot-matrix-loader {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.dot-matrix-loader[data-phase="generating"] {
+  color: var(--accent);
+}
+
+.dot-matrix-loader-grid {
+  display: grid;
+  flex: none;
+}
+
+.dot-matrix-loader-grid.is-fill {
+  place-items: center;
+}
+
+.dot-matrix-loader-dot {
+  display: block;
+  flex: none;
+  background: currentColor;
+  opacity: 0.12;
+  transform: scale(0.68);
+  will-change: transform, opacity;
+  animation-fill-mode: both;
+}
+
+@keyframes dot-matrix-idle-breath {
+  0%,
+  100% {
+    opacity: 0.16;
+    transform: scale(0.84);
+  }
+
+  50% {
+    opacity: 0.46;
+    transform: scale(1);
+  }
+}
+
+@keyframes dot-matrix-wave-pulse {
+  0%,
+  100% {
+    opacity: 0.12;
+    transform: scale(0.68);
+  }
+
+  42% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+
+  72% {
+    opacity: 0.24;
+    transform: scale(0.82);
+  }
+}
+
+@keyframes dot-matrix-compute-active {
+  0%,
+  62%,
+  100% {
+    opacity: 0.12;
+    transform: scale(0.76);
+  }
+
+  18%,
+  34% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes dot-matrix-compute-idle {
+  0%,
+  70%,
+  100% {
+    opacity: 0.16;
+    transform: scale(0.85);
+  }
+
+  35% {
+    opacity: 0.52;
+    transform: scale(1);
+  }
+}

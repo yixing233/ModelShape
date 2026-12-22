@@ -1,0 +1,102 @@
+{
+  "name": "modelshape",
+  "version": "0.2.0",
+  "description": "Magpie LLM identity verification page supporting Dubias numeric fingerprints and built-in ModelPrism HuePrint spectral fingerprints, with reference update checks, vendor icons, local history, and JSON export.",
+  "type": "module",
+  "license": "MIT",
+  "main": "dist/plugin.js",
+  "files": [
+    "dist",
+    "page",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "integration.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "engines": {
+    "bun": ">=1.4.2"
+  },
+  "scripts": {
+    "dev": "bun --watch src/cli.ts",
+    "start": "bun dist/cli.js",
+    "build": "bun scripts/build.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "check": "bun run typecheck && bun run build && bun run test",
+    "format": "prettier --write src web scripts tests page *.json *.ts *.md",
+    "rebuild": "bun scripts/rebuild.ts"
+  },
+  "magpie": {
+    "name": "ModelShape",
+    "summary": {
+      "en": "LLM identity verification page for Magpie: compare Dubias numeric fingerprints or built-in ModelPrism HuePrint spectral fingerprints across OpenAI, Anthropic, and Gemini protocols, with reference update checks, vendor icons, local history, and JSON export.",
+      "zh": "Magpie 大模型指纹核查页：支持 Dubias 数字指纹与内置 ModelPrism HuePrint 光谱指纹双引擎检测，覆盖 OpenAI、Anthropic 与 Gemini 协议，提供参考库更新检测、厂商图标、本地历史与 JSON 导出。"
+    },
+    "page": {
+      "title": "ModelShape",
+      "titles": {
+        "zh": "ModelShape",
+        "zh-TW": "ModelShape",
+        "ja": "ModelShape",
+        "de": "ModelShape"
+      },
+      "file": "page/index.html",
+      "service": {
+        "port": 4398,
+        "option": "port"
+      },
+      "icon": "page/icon.svg"
+    },
+    "actions": [
+      {
+        "id": "modelshape",
+        "menu": "provider",
+        "title": "Check with ModelShape",
+        "titles": {
+          "zh": "使用 ModelShape 检测",
+          "zh-TW": "使用 ModelShape 檢測",
+          "ja": "ModelShape で確認",
+          "de": "Mit ModelShape prüfen"
+        }
+      }
+    ],
+    "options": {
+      "port": 4398
+    },
+    "permissions": [],
+    "icon": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDY0IDY0IiByb2xlPSJpbWciIGFyaWEtbGFiZWxsZWRieT0idGl0bGUgZGVzYyI+CiAgPHRpdGxlIGlkPSJ0aXRsZSI+bWFncGllLWZpbmdlcnByaW50PC90aXRsZT4KICA8ZGVzYyBpZD0iZGVzYyI+QSB3aGl0ZSBmaW5nZXJwcmludCB3aXRoIGEgbWludCBjZW50ZXIgb24gYSBjb2JhbHQgYmx1ZSByb3VuZGVkIHNxdWFyZS48L2Rlc2M+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9IiMyMzRGREQiLz4KICA8ZyBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iNCI+CiAgICA8cGF0aCBkPSJNMTAgMzZ2LTZhMjIgMjIgMCAwIDEgNDQgMHY2YzAgNi41LTEuNSAxMi43LTQuNSAxOCIgc3Ryb2tlPSIjRkZGRkZGIi8+CiAgICA8cGF0aCBkPSJNMjEgNTRjLTItNS41LTMtMTEuNS0zLTE4di02YTE0IDE0IDAgMCAxIDI4IDB2NmMwIDYuNS0xLjMgMTIuNi0zLjggMTgiIHN0cm9rZT0iI0ZGRkZGRiIvPgogICAgPHBhdGggZD0iTTMwIDU0Yy0yLjYtNS43LTQtMTEuNy00LTE4di02YTYgNiAwIDAgMSAxMiAwdjZjMCAyLjYtLjIgNS4yLS41IDcuOCIgc3Ryb2tlPSIjOURGRkUwIi8+CiAgPC9nPgo8L3N2Zz4K"
+  },
+  "devDependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@phosphor-icons/react": "2.1.10",
+    "@types/bun": "1.4.4",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "5.2.0",
+    "prettier": "3.9.10",
+    "typescript": "5.9.3",
+    "vite": "7.3.7"
+  },
+  "author": "yixing233 (https://github.com/yixing233)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yixing233/ModelShape.git"
+  },
+  "homepage": "https://github.com/yixing233/ModelShape#readme",
+  "keywords": [
+    "magpie",
+    "magpie-plugin",
+    "magpie-page",
+    "modelshape",
+    "llm",
+    "fingerprint",
+    "hueprint",
+    "model-detection"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "packageManager": "bun@1.4.4"
+}
