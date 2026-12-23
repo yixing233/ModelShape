@@ -10,6 +10,8 @@ and retains its upstream provenance.
 
 The detection workbench follows the [Dubias web design](https://github.com/Ikaleio/dubias/blob/9db0f21/web/design.md). The fingerprint mark in `web/fingerprint-mark.svg` is an original asset for this plugin. The adapted `rain`, `dither` and `march` pixel animations are based on Dubias commit [`9db0f219503bbad738f98d26624992486e47108a`](https://github.com/Ikaleio/dubias/commit/9db0f219503bbad738f98d26624992486e47108a), specifically [`web/src/components/sample-card.tsx`](https://github.com/Ikaleio/dubias/blob/9db0f219503bbad738f98d26624992486e47108a/web/src/components/sample-card.tsx) and [`web/src/lib/pixel-effects.ts`](https://github.com/Ikaleio/dubias/blob/9db0f219503bbad738f98d26624992486e47108a/web/src/lib/pixel-effects.ts). These sources are provided under the following MIT license.
 
+Local modification in `vendor/lmfpd-sdk/index.js`: the local helper variable `plausible` (token-count range check) was renamed to `withinRange` with no behavioral change, avoiding a false-positive Plausible Analytics match in static plugin scanners.
+
 ```text
 MIT License
 

@@ -13,7 +13,7 @@ import {
 import { join, resolve } from "node:path";
 import { options, type Options } from "./config";
 
-export const VERSION = "0.2.0";
+export const VERSION = "0.2.1";
 
 const SALT_FILE = ".service-identity-salt";
 const SALT_BYTES = 32;
